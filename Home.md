@@ -35,6 +35,10 @@ The main test case file, i.e. `src/sqpatch/sqpatch.cpp` can be divided into the 
    5. Update positions of all particles
    6. (Optionally) Dump particle data to file
     
+Following sequence diagram illustrates the flow for the sample test case that doesn't need gravity calculations i.e. Square Patch:
+
+![Sequence diagram for Square Patch test case](https://github.com/unibas-dmi-hpc/SPH-EXA_mini-app/blob/develop/docs/sequence_diagram.png)
+
 ## SPH functions
     
 Each function takes two parameters: `TaskList` and `Dataset` objects. 
@@ -89,6 +93,10 @@ Then for every iteration (time-step) in the test case:
 3. Perform self gravity treewalk (`sph::gravityTreeWalk`)
 4. Perform treewalk for remote particles needing data from a given node (`sph::remoteGravityTreeWalks`)
     
+Following sequence diagram illustrates the flow for test case with gravity calculations i.e. Evrard Collapse:
+
+![Sequence diagram for Evrard Collapse test case](https://github.com/unibas-dmi-hpc/SPH-EXA_mini-app/blob/develop/docs/sequence_diagram_gravity.png)
+
 ## Adding a new test case
 1. Add a new folder in path `src/`.  The folder name must be a test case name. This name will be used later to determine the test case in the build phase
   
