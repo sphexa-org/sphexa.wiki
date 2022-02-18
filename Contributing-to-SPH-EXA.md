@@ -91,7 +91,7 @@ More details in `host_config.h` in
 /usr/local/cuda-11.0/targets/x86_64-linux/include/crt/.
 
 ## Git hooks and clang-format
-PRs are checked for `clang-format` violations before being merged, but it can be tedious to find that a PR failed checks due to simple formatting errors. To help reduce this kind of problem you can install a `git hook` that will check your files when you commit them. A pre-commit hook exists in the repo (in `tools/pre-commit`)and you can activate it by copyiing the file into your git hooks folder and making it executable as follows
+PRs are checked for `clang-format` violations before being merged, but it can be tedious to find that a PR failed checks due to simple formatting errors. To help reduce this kind of problem you can install a `git hook` that will check your files when you commit them. A pre-commit hook exists in the repo (in `tools/pre-commit`)and you can activate it by copying the file into your git hooks folder and making it executable as follows
 ```
 cp tools/pre-commit .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
