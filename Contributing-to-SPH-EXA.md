@@ -57,7 +57,9 @@ Piz Daint/Alps/Lumi have older versions of libc (i.e 2.26),
 * if your system has a libc version newer than `2.31` (such as
 Ubuntu/21.10), then you should add an extra flag to your cmake command line:
 ```
-cmake -DOpenMP_pthread_LIBRARY=`dpkg -L libc6 |grep libpthread.so`
+cmake -DOpenMP_pthread_LIBRARY=`dpkg -L libc6 | grep libpthread.so`
+      -DCUDAToolkit_rt_LIBRARY=`dpkg -L libc6 | grep librt.so`
+      -DHDF5_C_LIBRARY_dl=`dpkg -L libc6 | grep libdl.so`
 ```
 
 More details about supported versions
