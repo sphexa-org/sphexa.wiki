@@ -144,19 +144,20 @@ sudo apt install clang-format
 ```
 
 # Code coverage
-[Code coverage](https://en.wikipedia.org/wiki/Code_coverage)is a percentage
+[Code coverage](https://en.wikipedia.org/wiki/Code_coverage) is a percentage
 measure of the degree to which the source code of a program is executed when a
 particular test suite is run. A program with high test coverage has more of its
 source code executed during testing, which suggests it has a lower chance of
 containing undetected software bugs. 
-One of the way is to build the code with the gnu compiler (llvm-cov is another
-option) and launch the coverage tools to get an html report:
+One way is to build the code with the gnu compiler (clang is another option)
 
 ```
 cmake -S SPH-EXA.git -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS=--coverage
 make sphexa  # will create .gcno files
 srun sphexa  # will create .gcda files 
-
+```
+and launch the coverage tools to get an html report:
+```
 spack load lcov
 cd build
 lcov --capture --gcov-tool gcov --base-directory ../SPH-EXA.git/ --directory . --output-file coverage.raw
