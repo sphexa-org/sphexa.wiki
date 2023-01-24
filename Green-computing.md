@@ -5,6 +5,9 @@
 
 ## pmt.git
 
+- daint: installed in /project/c32/skach/pmt/
+- lumi: installed in ...
+
 ### > GPUs
 
 Get power usage with:
