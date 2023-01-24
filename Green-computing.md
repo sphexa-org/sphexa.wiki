@@ -1,5 +1,8 @@
 # Measuring Power Usage
 
+- **Power** is measured in Joules,
+- **Energy** is measured in Watts, 1 watt equals to 1 joule per second.
+
 ## pmt.git
 
 ### > GPUs
@@ -25,9 +28,34 @@ Watt: 43.9115 W
 - NVIDIA/cuda: nvml/NVML.cpp calls [nvmlDeviceGetPowerUsage](https://docs.nvidia.com/deploy/nvml-api/group__nvmlDeviceQueries.html)
 - AMD/rocm: rocm/ROCM.cpp calls [rsmi_dev_power_ave_get](https://docs.amd.com/bundle/SMI-API-Guide-v5.2/page/group__PowerQuer.html)
 
-#### WIP
+# code instrumentation (function level)
 
-> code instrumentation (function level)
+- sphexa-cuda --init sedov --ascii  -s 1 -n 200
+
+```
+
+# SPHEXA: develop/4ee066d0
+# 1 MPI-3.1 process(es) with 12 OpenMP-201511 thread(s)/process
+Data generated for 8000000 global particles
+Domain synchronized, nLocalParticles 8000000
+# domain::sync: 0.0480743s 0.235J
+# FindNeighbors: 0.0109477s 0.016J
+# XMass: 0.389342s 0.319J
+# mpi::synchronizeHalos: 0.0103546s 0.019J
+# Normalization & Gradh: 0.396792s 0.235J
+# EquationOfState: 0.00975014s 0.031J
+# mpi::synchronizeHalos: 0.00656075s 0.143J
+# IadVelocityDivCurl: 0.465183s 0.233J
+# mpi::synchronizeHalos: 0.00887381s 0.023J
+# AVswitches: 0.432815s 0.229J
+# mpi::synchronizeHalos: 0.00886888s 0.252J
+# MomentumAndEnergy: 0.626999s 0.22J
+# Timestep: 0.00885275s 0.023J
+# UpdateQuantities: 0.0065658s 0.165J
+# UpdateSmoothingLength: 0.00900962s 0.019J
+...
+=== Total time for iteration(1) 2.44552s
+```
 
 ## Cray's perftools
 
@@ -87,3 +115,14 @@ Table 1:  Program energy and power usage (from Cray PM)
 ```
 
 - Tested on Lumi, Piz Daint and Alps.
+
+## Slurm
+
+Provided that slurm is configured to collect energy counters:
+
+```
+scontrol show conf |grep AcctGatherEnergyType
+AcctGatherEnergyType = acct_gather_energy/pm_counters
+```
+
+It should allow to report job usage with: `sacct -o ConsumedEnergy -j myjobid`
