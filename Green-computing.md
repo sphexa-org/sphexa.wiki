@@ -28,7 +28,7 @@ Watt: 43.9115 W
 - NVIDIA/cuda: nvml/NVML.cpp calls [nvmlDeviceGetPowerUsage](https://docs.nvidia.com/deploy/nvml-api/group__nvmlDeviceQueries.html)
 - AMD/rocm: rocm/ROCM.cpp calls [rsmi_dev_power_ave_get](https://docs.amd.com/bundle/SMI-API-Guide-v5.2/page/group__PowerQuer.html)
 
-# code instrumentation (function level)
+#### code instrumentation (function level)
 
 - sphexa-cuda --init sedov --ascii  -s 1 -n 200
 
