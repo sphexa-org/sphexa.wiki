@@ -1,7 +1,7 @@
 # Measuring Power Usage
 
-- **Power** is measured in Joules,
-- **Energy** is measured in Watts, 1 watt equals to 1 joule per second.
+- **Power** is measured in Watts,
+- **Energy** is measured in Joules, 1 joule equals to 1 watt per second.
 
 ## pmt.git
 
